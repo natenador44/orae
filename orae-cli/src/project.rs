@@ -151,7 +151,14 @@ fn determine_potential_project_dependencies(
                     "JSON Parsing",
                     "Provides a crate for manual JSON serialization/deserialize (beyond request bodies)",
                     Dependency::new("serde_json").with_version("1"),
-                ),]
+                ),
+                OptionalDependency::new(
+                    "Date Times",
+                    "Provides a crate for handling date times",
+                    Dependency::new("jiff").with_version("1")
+                        .with_optional_features([OptionalFeature::new("serde", "serialize/deserialize date times")])
+                )
+                ]
             ),
     };
 

@@ -8,7 +8,7 @@
 //! choice in the "which rest-api template?" prompt.
 
 use crate::cli::ProjectType;
-use crate::dependency::{Dependency, DependencySet, OptionalDependency};
+use crate::dependency::{Dependency, DependencySet, OptionalDependency, OptionalFeature};
 use crate::scaffold::Scaffolder;
 use crate::template::{Result, Template};
 
@@ -75,10 +75,21 @@ impl Template for RestCrudTemplate {
     }
 
     fn dependencies(&self) -> DependencySet {
-        DependencySet::new().with_optional([OptionalDependency::new(
-            "PostgreSQL",
-            "A crate for accessing a postgres database",
-            Dependency::new("tokio-postgres").with_version("0.7"),
-        )])
+        DependencySet::new().with_optional([
+            OptionalDependency::new(
+                "SQLX",
+                "database interactions",
+                Dependency::new("sqlx")
+                    .with_optional_features([OptionalFeature::new("postgres", "postgres driver")]),
+            ),
+            OptionalDependency::new(
+                "UUIDs",
+                "uuid support",
+                Dependency::new("uuid").with_optional_features([
+                    OptionalFeature::new("v7", "uuid v7 support"),
+                    OptionalFeature::new("v4", "uuid v4 support"),
+                ]),
+            ),
+        ])
     }
 }
