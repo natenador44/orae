@@ -424,39 +424,39 @@ fn expand_route_macro(
         .filter(|rf| matches!(rf.kind, FieldKind::Path { .. }))
         .collect();
 
-    for rf in &path_fields {
-        if let FieldKind::Path {
-            name: Some(explicit_name),
-            ..
-        } = &rf.kind
-        {
-            let placeholder = format!("{{{}}}", explicit_name);
-            if !route_template.contains(&placeholder) {
-                return Err(syn::Error::new(
-                    rf.ident.span(),
-                    format!(
-                        "path variable `{}` not found in route template `{}`; \
-                         check the `name` argument matches a `{{param}}` in the path",
-                        explicit_name, route_template
-                    ),
-                ));
-            }
-        } else if let FieldKind::Path { name: None } = rf.kind {
-            // No explicit name: the field name itself must appear in the template.
-            let placeholder = format!("{{{}}}", rf.ident);
-            if !route_template.contains(&placeholder) {
-                return Err(syn::Error::new(
-                    rf.ident.span(),
-                    format!(
-                        "field `{}` has #[path] but `{{{}}}` was not found in route \
-                         template `{}`; add `name = \"param_name\"` if the path \
-                         variable has a different name",
-                        rf.ident, rf.ident, route_template
-                    ),
-                ));
-            }
-        }
-    }
+    // for rf in &path_fields {
+    //     if let FieldKind::Path {
+    //         name: Some(explicit_name),
+    //         ..
+    //     } = &rf.kind
+    //     {
+    //         let placeholder = format!("{{{}}}", explicit_name);
+    //         if !route_template.contains(&placeholder) {
+    //             return Err(syn::Error::new(
+    //                 rf.ident.span(),
+    //                 format!(
+    //                     "path variable `{}` not found in route template `{}`; \
+    //                      check the `name` argument matches a `{{param}}` in the path",
+    //                     explicit_name, route_template
+    //                 ),
+    //             ));
+    //         }
+    //     } else if let FieldKind::Path { name: None } = rf.kind {
+    //         // No explicit name: the field name itself must appear in the template.
+    //         let placeholder = format!("{{{}}}", rf.ident);
+    //         if !route_template.contains(&placeholder) {
+    //             return Err(syn::Error::new(
+    //                 rf.ident.span(),
+    //                 format!(
+    //                     "field `{}` has #[path] but `{{{}}}` was not found in route \
+    //                      template `{}`; add `name = \"param_name\"` if the path \
+    //                      variable has a different name",
+    //                     rf.ident, rf.ident, route_template
+    //                 ),
+    //             ));
+    //         }
+    //     }
+    // }
 
     // Build handler params and struct constructor assignments.
     //

@@ -20,13 +20,14 @@ where
 {
     type Rejection = Response;
 
-    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Self::Rejection> {
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
         let auth_header = parts
             .headers
             .get(AUTHORIZATION)
             .and_then(|h| h.to_str().ok());
 
         let Some(auth_header) = auth_header else {
+            error!("authorization header not found");
             return Err(StatusCode::PRECONDITION_FAILED.into_response());
         };
 
