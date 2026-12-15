@@ -24,7 +24,7 @@ impl<S> FromRequestParts<S> for TimezoneHeader {
 
         TimeZone::get(tz_str)
             .map(TimezoneHeader)
-            .map_err(|_| StatusCode::BAD_REQUEST, "Unknown IANA timezone")
+            .map_err(|_| (StatusCode::BAD_REQUEST, "Unknown IANA timezone"))
     }
 }
 
@@ -51,6 +51,6 @@ impl<S> FromRequestParts<S> for OptTimezoneHeader {
 
         TimeZone::get(tz_str)
             .map(|tz| OptTimezoneHeader(Some(tz)))
-            .map_err(|_| StatusCode::BAD_REQUEST, "Unknown IANA timezone")
+            .map_err(|_| (StatusCode::BAD_REQUEST, "Unknown IANA timezone"))
     }
 }
