@@ -11,6 +11,7 @@ use tracing::{Span, info};
 use crate::responses::HandlerResult;
 
 pub mod context;
+pub mod headers;
 pub mod responses;
 
 pub struct LoggingConfig {
