@@ -4,7 +4,10 @@ use jiff::tz::TimeZone;
 /// Extract the Timezone header from the request, and treat it as non-optional
 pub struct TimezoneHeader(pub TimeZone);
 
-impl<S> FromRequestParts<S> for TimezoneHeader {
+impl<S> FromRequestParts<S> for TimezoneHeader
+where
+    S: Send + Sync,
+{
     type Rejection = (StatusCode, &'static str);
 
     async fn from_request_parts(
@@ -31,7 +34,10 @@ impl<S> FromRequestParts<S> for TimezoneHeader {
 /// Extract the Timezone header from the request, and treat it as non-optional
 pub struct OptTimezoneHeader(pub Option<TimeZone>);
 
-impl<S> FromRequestParts<S> for OptTimezoneHeader {
+impl<S> FromRequestParts<S> for OptTimezoneHeader
+where
+    S: Send + Sync,
+{
     type Rejection = (StatusCode, &'static str);
 
     async fn from_request_parts(
