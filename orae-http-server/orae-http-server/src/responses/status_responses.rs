@@ -1,6 +1,16 @@
+use crate::responses::HandlerError;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use crate::responses::HandlerError;
+
+pub struct NotFound(Option<String>);
+impl IntoResponse for NotFound {
+    fn into_response(self) -> Response {
+        match self.0 {
+            Some(msg) => (StatusCode::NOT_FOUND, msg).into_response(),
+            None => StatusCode::NOT_FOUND.into_response(),
+        }
+    }
+}
 
 pub struct NoContent;
 impl IntoResponse for NoContent {
